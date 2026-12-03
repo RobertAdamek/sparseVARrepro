@@ -11,4 +11,4 @@ Encoding: UTF-8
 Imports: 
     Rcpp, RcppParallel, parallelly
 LinkingTo: Rcpp, RcppArmadillo, RcppParallel, RcppThread
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.0

@@ -10,20 +10,22 @@ source("DGP.R") # R-script that collects relevant DGPs
 source("Simulation.R")
 source("Common_Parameters.R")
 
-set.seed(200320250)
+set.seed(200320251)
 
 # DGPs
-type <- 0 
+type <- 2
 # Mean
-mu <- 0.25
+mu <- 0.5
 # Proportion
 prop <- 0.5
+# Methods
+boot <- c(boot, "VAR-oracle")
 
 pars <- expand.grid(mean = mu, prop = prop, n = n, N = N, DGP = type)
-out <- simulations(pars = pars, boot = boot, mu0 = mu0, sim = sim, B = B, level = level, p = 0, l = 0, 
+out <- simulations(pars = pars, boot = boot, mu0 = mu0, sim = sim, B = B, level = level, p = 0, l = 0,
                    abs_val = abs_val, standardize = standardize, parallel_sims = parallel_sims)
 reject <- out$reject
 tuning <- out$tuning
 timing <- out$timing
 
-save(reject, tuning, timing, file = "../Results/dgp0_power_mu025_prop05.RData")
+save(reject, tuning, timing, file = "../Results/dgp1_power_mu05_prop05.RData")

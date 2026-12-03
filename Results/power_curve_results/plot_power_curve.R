@@ -25,12 +25,13 @@ method_colors <- c("VAR-BIC" = "steelblue1", "VAR-TF"="steelblue",
 which_methods_plot <- c("VAR-TF", "GPI-TF")
 
 level <- 0.05
-
+#mus <- seq(from = -0.25, to = 0.25, length.out = 51)
+mus <- seq(from = -0.25, to = 0.0, length.out = 26)
+load(paste0("dgp2_power_curve_mu1.RData"))
 methods <- clean_name(colnames(reject))
 nr_rows <- nrow(reject)
 table <- data.frame(matrix(nrow = nr_rows * length(mus), ncol = 3 + length(methods)))
 colnames(table) <- c("mu", "N", "T", methods)
-mus <- seq(from = -0.25, to = 0.25, length.out = 51)
 for(m in 1:length(mus)){
   load(paste0("dgp2_power_curve_mu", m, ".RData"))
   table[(m - 1) * nr_rows + 1:nr_rows, 3 + 1:length(methods)] <- reject[, , dimnames(reject)[[3]] == as.character(level)]
