@@ -46,7 +46,7 @@ for (dgp in dgps) {
     table[(i - 1) * nr_rows + 1:nr_rows, 1:3] <- extract_pars(rownames(reject))
   }
 
-  df <- melt(table, id.vars = 1:3)
+  df <- reshape2::melt(table, id.vars = 1:3)
   df$size_power <- factor(df$size_power, levels = unique(df$size_power))
   df$N <- factor(df$N, levels = unique(df$N))
   df$T <- factor(df$T, levels = unique(df$T))
