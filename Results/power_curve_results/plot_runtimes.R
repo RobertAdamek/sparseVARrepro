@@ -1,4 +1,6 @@
 setwd(this.path::here())
+library(ggplot2)
+library(reshape2)
 
 clean_name<-function(meth){
   meth<-gsub(pattern="-L1-unpen-own", replacement="", meth)
@@ -31,13 +33,15 @@ methods <- clean_name(colnames(timing))
 nr_rows <- nrow(timing)
 table <- data.frame(matrix(nrow = nr_rows * length(mus), ncol = 3 + length(methods)))
 colnames(table) <- c("mu", "N", "T", methods)
-
+mus <- seq(from = -0.25, to = 0.25, length.out = 51)
 for(m in 1:length(mus)){
   load(paste0("dgp2_power_curve_mu", m, ".RData"))
   table[(m - 1) * nr_rows + 1:nr_rows, 3 + 1:length(methods)] <- -1*apply(X = timing, MARGIN = 1:2, FUN = mean)
   table[(m - 1) * nr_rows + 1:nr_rows, 1:3] <- extract_pars(rownames(timing))
 }
 table[,1] <- rep(mus, each = nr_rows)
+table$relative = table$`GPI-TF`/table$`VAR-TF`
+table <- table[,c(1,2,3,6)]
 df <- melt(table, id.vars = 1:3)
 #df$mu <- factor(df$mu, levels = unique(df$mu))
 df$N <- factor(df$N, levels = unique(df$N))
@@ -45,14 +49,17 @@ df$T <- paste0("T = ",df$T)
 df$T <- factor(df$T, levels = unique(df$T))
 colnames(df)[4:5] <- c("Method", "Runtime")
 
-ggplot(df, aes(x = mu, y = Runtime, color = Method)) +
+ggplot(df, aes(x = mu, y = Runtime - 1)) +
   #geom_col(position = "dodge") +
   #scale_fill_brewer(palette = "Paired") +
-  geom_line() +
-  scale_color_manual(values = method_colors)+
+  geom_line(color = "steelblue") +
+  #scale_color_manual(values = method_colors)+
   facet_grid(vars(N), vars(T), scales = "free_y") +
   theme(legend.position = "bottom") +
-  ylab("Runtime (seconds)")
+  ylab(expression("Relative runtime  "*over("GPI-TF", "VAR-TF"))) +
+  geom_hline(aes(yintercept = 0)) +
+  xlab(expression(mu)) + 
+  scale_y_continuous(labels = function(y){y + 1}, limits = c(-0.1, 0.51))
   #geom_hline(data = data.frame(size = level, size_power = factor("Size", levels = unique(df$mu))),
   #           aes(yintercept = size)) +
   #scale_y_continuous(limits = c(0, 1))
@@ -61,4 +68,4 @@ ggplot(df, aes(x = mu, y = Runtime, color = Method)) +
 #    size_power == "Size" ~ scale_y_continuous(limits = c(0, 0.2))
 #  )
 #)
-ggsave(paste0("power_curve_runtimes.pdf"), width = 4 * length(unique(table$T)), height = 4 * length(unique(table$N)))
+ggsave(paste0("power_curve_runtimes.pdf"), width = 2 * length(unique(table$T)), height = 2 * length(unique(table$N)))
