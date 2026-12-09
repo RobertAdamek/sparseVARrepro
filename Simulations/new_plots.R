@@ -51,7 +51,10 @@ for (dgp in dgps) {
   df$N <- factor(df$N, levels = unique(df$N))
   df$T <- factor(df$T, levels = unique(df$T))
   colnames(df)[4:5] <- c("Method", "Rejection Frequency")
-  y_facet_size <- 9*18/max(nchar(as.character(df$size_power)))
+  y_facet_size <- 9*20/max(nchar(as.character(df$size_power)))
+  if(nr_results == 4){
+    y_facet_size = y_facet_size * 1.3
+  }
   ggplot(df, aes(x = T, y = `Rejection Frequency`, fill = Method)) +
     geom_col(position = "dodge") +
     scale_fill_manual(values = method_colors)+
