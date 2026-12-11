@@ -1,0 +1,322 @@
+Package: cli
+Version: 3.6.6
+Depends: R (>= 3.4)
+Imports: utils
+Suggests: callr, covr, crayon, digest,
+    glue (>= 1.6.0), grDevices,
+    htmltools, htmlwidgets, knitr,
+    methods, processx, ps (>=
+    1.3.4.9000), rlang (>= 1.0.2.9003),
+    rmarkdown, rprojroot, rstudioapi,
+    testthat (>= 3.2.0), tibble, whoami,
+    withr
+License: MIT + file LICENSE
+MD5sum: eedc08ba864ae6cd640b05eff1a607ee
+NeedsCompilation: yes
+
+Package: cpp11
+Version: 0.5.5
+Depends: R (>= 4.0.0)
+Suggests: bench, brio, callr, cli, covr,
+    decor, desc, ggplot2, glue, knitr,
+    lobstr, mockery, progress,
+    rmarkdown, scales, Rcpp, testthat
+    (>= 3.2.0), tibble, utils, vctrs,
+    withr
+License: MIT + file LICENSE
+MD5sum: 7c4c3f58ffa7adec25b85d0d99c0d7ed
+NeedsCompilation: no
+
+Package: farver
+Version: 2.1.2
+Suggests: covr, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 1fa98878bb985e28d968630c7e7597b6
+NeedsCompilation: yes
+
+Package: ggh4x
+Version: 0.3.1
+Depends: ggplot2 (>= 3.5.2)
+Imports: grid, gtable, scales, vctrs (>=
+    0.5.0), rlang (>= 1.1.0), lifecycle,
+    stats, cli, S7
+Suggests: covr, fitdistrplus, ggdendro,
+    vdiffr, knitr, MASS, rmarkdown,
+    testthat (>= 3.0.0), utils
+License: MIT + file LICENSE
+MD5sum: 2de953548f9336e1af67de6012f62477
+NeedsCompilation: no
+
+Package: ggplot2
+Version: 4.0.5
+Depends: R (>= 4.1)
+Imports: cli, grDevices, grid, gtable (>=
+    0.3.6), isoband, lifecycle (>
+    1.0.1), rlang (>= 1.1.0), S7, scales
+    (>= 1.4.0), stats, vctrs (>= 0.6.0),
+    withr (>= 2.5.0)
+Suggests: broom, covr, dplyr,
+    ggplot2movies, hexbin, Hmisc, hms,
+    knitr, mapproj, maps, MASS, mgcv,
+    multcomp, munsell, nlme, profvis,
+    quantreg, quarto, ragg (>= 1.2.6),
+    RColorBrewer, roxygen2, rpart, sf
+    (>= 0.7-3), svglite (>= 2.1.2),
+    testthat (>= 3.1.5), tibble, vdiffr
+    (>= 1.0.6), xml2
+Enhances: sp
+License: MIT + file LICENSE
+MD5sum: ba96c12969c5e36ffbce18e08c0c4695
+NeedsCompilation: no
+
+Package: glue
+Version: 1.8.1
+Depends: R (>= 4.1)
+Imports: methods
+Suggests: crayon, DBI (>= 1.2.0), dplyr,
+    knitr, rlang, rmarkdown, RSQLite,
+    testthat (>= 3.2.0), vctrs (>=
+    0.3.0), waldo (>= 0.5.3), withr
+License: MIT + file LICENSE
+MD5sum: 24e3cd382f52015c929538a5208d11aa
+NeedsCompilation: yes
+
+Package: gtable
+Version: 0.3.6
+Depends: R (>= 4.0)
+Imports: cli, glue, grid, lifecycle,
+    rlang (>= 1.1.0), stats
+Suggests: covr, ggplot2, knitr, profvis,
+    rmarkdown, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 545f07ada570ec8e3f4b22843974ac6d
+NeedsCompilation: no
+
+Package: isoband
+Version: 0.3.0
+Imports: cli, grid, rlang, utils
+LinkingTo: cpp11
+Suggests: covr, ggplot2, knitr, magick,
+    bench, rmarkdown, sf, testthat (>=
+    3.0.0), xml2
+License: MIT + file LICENSE
+MD5sum: 0b811a225740b6e4ae0afcdd64f11407
+NeedsCompilation: yes
+
+Package: labeling
+Version: 0.4.3
+Imports: stats, graphics
+License: MIT + file LICENSE | Unlimited
+MD5sum: 915e6c823c1d8243641ce97253389f14
+NeedsCompilation: no
+
+Package: lifecycle
+Version: 1.0.5
+Depends: R (>= 3.6)
+Imports: cli (>= 3.4.0), rlang (>= 1.1.0)
+Suggests: covr, knitr, lintr (>= 3.1.0),
+    rmarkdown, testthat (>= 3.0.1),
+    tibble, tidyverse, tools, vctrs,
+    withr, xml2
+License: MIT + file LICENSE
+MD5sum: bce35a7a89fe4108f262db3e441cccae
+NeedsCompilation: no
+
+Package: magrittr
+Version: 2.0.5
+Depends: R (>= 3.4.0)
+Suggests: covr, knitr, rlang, rmarkdown,
+    testthat
+License: MIT + file LICENSE
+MD5sum: 4ee23a88bc1589527696d777d7e68dfc
+NeedsCompilation: yes
+
+Package: parallelly
+Version: 1.50.0
+Depends: R (>= 3.3.0)
+Imports: parallel, tools, utils
+Suggests: commonmark, base64enc
+License: LGPL (>= 2.1)
+MD5sum: 0806866ea7de5b4385cac1f0c4697a4f
+NeedsCompilation: yes
+
+Package: plyr
+Version: 1.8.9
+Depends: R (>= 3.1.0)
+Imports: Rcpp (>= 0.11.0)
+LinkingTo: Rcpp
+Suggests: abind, covr, doParallel,
+    foreach, iterators, itertools,
+    tcltk, testthat
+License: MIT + file LICENSE
+MD5sum: 5a8b129534abace172059ecc5c0b5072
+NeedsCompilation: yes
+
+Package: R6
+Version: 2.6.1
+Depends: R (>= 3.6)
+Suggests: lobstr, testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: f01b1787f12797c29194d63c9afd5d70
+NeedsCompilation: no
+
+Package: RColorBrewer
+Version: 1.1-3
+Depends: R (>= 2.0.0)
+License: Apache License 2.0
+MD5sum: 9b687595bbe02a7e43fc195ba33f065c
+NeedsCompilation: no
+
+Package: Rcpp
+Version: 1.1.2
+Depends: R (>= 3.5.0)
+Imports: methods, utils
+Suggests: tinytest, inline, rbenchmark,
+    pkgKitten (>= 0.1.2)
+License: GPL (>= 2)
+MD5sum: 353d35176db9c570705a0a324c06fdca
+NeedsCompilation: yes
+
+Package: RcppArmadillo
+Version: 15.8.0-1
+Depends: R (>= 3.3.0)
+Imports: Rcpp (>= 1.1.1), stats, utils,
+    methods
+LinkingTo: Rcpp
+Suggests: tinytest, Matrix (>= 1.3.0),
+    pkgKitten, reticulate, slam
+License: GPL (>= 2)
+MD5sum: adbd9d64fc6f9b5a423fa82738d2d442
+NeedsCompilation: yes
+
+Package: RcppParallel
+Version: 6.2.1
+Depends: R (>= 3.6.0)
+Suggests: Rcpp, knitr, rmarkdown
+License: GPL (>= 3)
+MD5sum: 8092b9b6d49db80db5b441bac00d835e
+NeedsCompilation: yes
+
+Package: RcppThread
+Version: 2.4.0
+Depends: R (>= 3.3.0)
+Suggests: testthat, R.rsp, Rcpp
+License: MIT + file LICENSE
+MD5sum: ee06063b597cd88ad5d1034aba7efd90
+NeedsCompilation: yes
+
+Package: reshape2
+Version: 1.4.5
+Depends: R (>= 3.1)
+Imports: plyr (>= 1.8.1), Rcpp, stringr
+LinkingTo: Rcpp
+Suggests: covr, lattice, testthat (>=
+    3.0.0)
+License: MIT + file LICENSE
+MD5sum: 2b99f857c715d1ebca9416e8b4dd51c2
+NeedsCompilation: yes
+
+Package: rlang
+Version: 1.3.0
+Depends: R (>= 4.0.0)
+Imports: utils
+Suggests: cli (>= 3.1.0), covr, crayon,
+    desc, fs, glue, knitr, magrittr,
+    methods, pillar, pkgload, rmarkdown,
+    stats, testthat (>= 3.3.2), tibble,
+    usethis, vctrs (>= 0.2.3), withr
+Enhances: winch
+License: MIT + file LICENSE
+MD5sum: b52c165e43f4d7fe5cfa15c5c9467ff4
+NeedsCompilation: yes
+
+Package: S7
+Version: 1.0.1
+Depends: R (>= 4.2.0)
+Imports: methods, utils
+Suggests: bench, callr, covr, knitr,
+    lifecycle, rmarkdown, testthat (>=
+    3.3.0), tibble, withr
+License: MIT + file LICENSE
+MD5sum: 1030630e277f50edf0879dd9f052ab11
+NeedsCompilation: yes
+
+Package: scales
+Version: 1.4.0
+Depends: R (>= 4.1)
+Imports: cli, farver (>= 2.0.3), glue,
+    labeling, lifecycle, R6,
+    RColorBrewer, rlang (>= 1.1.0),
+    viridisLite
+Suggests: bit64, covr, dichromat,
+    ggplot2, hms (>= 0.5.0), stringi,
+    testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 6dd61123ecc2be3e3777aa77c172261d
+NeedsCompilation: no
+
+Package: sparseVARboot
+Version: 0.5.0
+Imports: Rcpp, RcppParallel, parallelly
+LinkingTo: Rcpp, RcppArmadillo,
+    RcppParallel, RcppThread
+MD5sum: cad5de1dec721d5c40b776a12c9df573
+NeedsCompilation: yes
+
+Package: stringi
+Version: 1.8.9
+Depends: R (>= 3.4)
+Imports: tools, utils, stats
+License: file LICENSE
+License_is_FOSS: yes
+MD5sum: 6888a5ac007ad34590ce6afbd0cb2491
+NeedsCompilation: yes
+
+Package: stringr
+Version: 1.6.0
+Depends: R (>= 4.1.0)
+Imports: cli, glue (>= 1.6.1), lifecycle
+    (>= 1.0.3), magrittr, rlang (>=
+    1.0.0), stringi (>= 1.5.3), vctrs
+    (>= 0.4.0)
+Suggests: covr, dplyr, gt, htmltools,
+    htmlwidgets, knitr, rmarkdown,
+    testthat (>= 3.0.0), tibble
+License: MIT + file LICENSE
+MD5sum: e6d638f79f82b1c39fc88e7295ba1c9d
+NeedsCompilation: no
+
+Package: vctrs
+Version: 0.7.4
+Depends: R (>= 4.0.0)
+Imports: cli (>= 3.4.0), glue, lifecycle
+    (>= 1.0.3), rlang (>= 1.3.0)
+Suggests: bit64, covr, crayon, dplyr (>=
+    0.8.5), generics, knitr, pillar (>=
+    1.4.4), pkgdown (>= 2.0.1),
+    rmarkdown, testthat (>= 3.0.0),
+    tibble (>= 3.1.3), waldo (>= 0.2.0),
+    withr, xml2, zeallot
+License: MIT + file LICENSE
+MD5sum: 46ffa8ef2a43509fb2dc8ec980384894
+NeedsCompilation: yes
+
+Package: viridisLite
+Version: 0.4.3
+Depends: R (>= 2.10)
+Suggests: hexbin (>= 1.27.0), ggplot2 (>=
+    1.0.1), testthat, covr
+License: MIT + file LICENSE
+MD5sum: ecfcfd15db2d5a79c25b9514748762b5
+NeedsCompilation: no
+
+Package: withr
+Version: 3.0.3
+Depends: R (>= 3.6.0)
+Imports: graphics, grDevices
+Suggests: callr, DBI, knitr, methods,
+    rlang, rmarkdown (>= 2.12), RSQLite,
+    testthat (>= 3.0.0)
+License: MIT + file LICENSE
+MD5sum: 121bf3699aadb9d1b47d648964b934f8
+NeedsCompilation: no
