@@ -157,7 +157,7 @@ sim_DGP_VAR <- function(n, N, type = 1, nburn = 50, ...) {
     A <- t(varpars$A)
     Sigma <- varpars$Sigma
   } else if (type == 3) {
-    varpars <- DGP_Kock_D(N = N, rho = 0.3)
+    varpars <- DGP_Kock_D(N = N, rho = 0.3) # note that we do not use the default argument here
     A <- t(varpars$Phi1)
     Sigma <- varpars$Sigma
   }

@@ -8,7 +8,7 @@ using namespace std;
 
 
 double ST1a(const double& z, const double& gam){
-  
+
   if(z>0 && gam<fabs(z)) return(z-gam);
   if(z<0 && gam<fabs(z)) return(z+gam);
   if(gam>=fabs(z)) return(0);
@@ -17,33 +17,32 @@ double ST1a(const double& z, const double& gam){
 
 arma::colvec ST3a(const arma::colvec& z, const double& gam, const int& index_own, const int& p, const bool& pen_own,
                   const bool& only_lag1){
-  
+
   // pen_own: boolean : TRUE if penalize own lags, FALSE to leave own lags unpenalized
   // only_lag1 : boolean, only relevant if pen_own = false : TRUE if only first lag should be unpenalized, FALSE all own lags should be unpenalized
-  
+
   int n=z.size(); // number of time series times number of lags
   int k = n/p; // number of time series
-  arma::colvec var_index = zeros(k); 
+  arma::colvec var_index = zeros(k);
   var_index(index_own) = 1; //indicate 1 at spot of own time series
-  
-  arma::colvec index_own_lags = var_index; 
+
+  arma::colvec index_own_lags = var_index;
   if(only_lag1){
-    index_own_lags = join_vert(index_own_lags, zeros((p-1)*k)); 
+    index_own_lags = join_vert(index_own_lags, zeros((p-1)*k));
   }else{
-    
+
     for(int j=0; j<p-1; ++j){
       index_own_lags = join_vert(index_own_lags, var_index);
     }
   }
-  
-  
-  
-  
+
+
+
+
   arma::colvec z1(n);
   for( int i=0; i<n;++i){
     double z11=z(i);
-    
-    if((!pen_own) & (index_own_lags(i)==TRUE)){
+    if((!pen_own) & (index_own_lags(i) == 1)){
       z1(i) = ST1a(z11, 0);
     }else{
       z1(i) = ST1a(z11, gam);
@@ -52,24 +51,24 @@ arma::colvec ST3a(const arma::colvec& z, const double& gam, const int& index_own
   return(z1);
 }
 
-arma::mat FistaLV(const arma::mat& Y, const arma::mat& Z, arma::mat& B, const double& gam, 
+arma::mat FistaLV(const arma::mat& Y, const arma::mat& Z, arma::mat& B, const double& gam,
                   const double& eps, const double& tk, const int& k, const int& p, const bool& pen_own, const bool& only_lag1){
   B=trans(B);
   arma::colvec B1=B.col(0);
-  
+
   double j = 1;
-  
+
   for( int i =0; i<k; ++i){
     B1=B.col(i);
     arma::colvec BOLD=B.col(i);
     arma::colvec BOLDOLD=BOLD;
     double thresh=10*eps;
     j=1;
-    
+
     while(thresh>eps){
-      
+
       arma::colvec v=BOLD+((j-2)/(j+1))*(BOLD-BOLDOLD);
-      
+
       B1=ST3a(vectorise(v)+tk*vectorise((trans(Y.col(i))-trans(v)*Z)*trans(Z)),gam*tk, i, p, pen_own, only_lag1);
       thresh=max(abs(B1-v));
       BOLDOLD=BOLD;
@@ -79,29 +78,29 @@ arma::mat FistaLV(const arma::mat& Y, const arma::mat& Z, arma::mat& B, const do
         break;
       }
     }
-    
+
     B.col(i)=B1;
   }
-  
+
   B=trans(B);
   return(B);
 }
 
-arma::cube gamloopFista2(const arma::cube& bcube, const arma::mat& Y,const arma::mat& Z, 
+arma::cube gamloopFista2(const arma::cube& bcube, const arma::mat& Y,const arma::mat& Z,
                          const arma::colvec& gammgrid, const double& eps,
-                         const arma::colvec& YMean2, const arma::colvec& ZMean2, 
+                         const arma::colvec& YMean2, const arma::colvec& ZMean2,
                          arma::mat& B1, const int& k, const int& p, const double& tk,
                          const bool& pen_own, const bool& only_lag1) {
-  
+
   arma::mat b2=B1;
   arma::mat B1F2=B1;
   int ngridpts = bcube.n_slices;
   arma::cube bcube2(k, k*p + 1, ngridpts);
   bcube2.fill(0);
   arma::colvec nu=zeros<colvec>(k);
-  
+
   double gam =0;
-  
+
   int i;
   //loop through candidate lambda values
   for (i=0; i<ngridpts;++i) {
@@ -111,19 +110,19 @@ arma::cube gamloopFista2(const arma::cube& bcube, const arma::mat& Y,const arma:
     nu = YMean2 - B1 *ZMean2;
     bcube2.slice(i) = mat(join_horiz(nu, B1));
   }
-  
+
   return(bcube2);
 }
 
 arma::cube lassoVARFistcpp(const arma::cube& beta, const arma::mat& trainY, const arma::mat& trainZ, const arma::colvec& lambda,
                            const double& tol, const int& p, const bool& pen_own, const bool& only_lag1, const double& tk){
-  
+
   int n = trainY.n_rows;
   int k = trainY.n_cols;
   int g = beta.n_slices;
   arma::mat YMean = mean(trainY);
   arma::mat ZMean = mean(trainZ.t());
-  
+
   arma::mat Y = zeros(n, k);
   arma::mat trainZt = trainZ.t();
   arma::mat Z = zeros(n, k*p);
@@ -132,21 +131,21 @@ arma::cube lassoVARFistcpp(const arma::cube& beta, const arma::mat& trainY, cons
     Z.row(i) = trainZt.row(i)  - ZMean ;
   }
   Z = Z.t();
-  
+
   // // Step size
   // vec eigval;
   // arma::mat eigvec;
   // const arma::mat Zt=Z*trans(Z);
   // eig_sym(eigval, eigvec, Zt);
   // double tk = 1/max(eigval);
-  
+
   // Rcpp::Rcout << "tk computed " << tk << std::endl;
-  
+
   arma::mat betaini1 = beta.subcube(0, 1, 0, k-1, k*p + 1 - 1, 0);
   arma::cube betaini = beta.subcube(0, 1, 0, k-1, k*p + 1 - 1, g-1);
-  
+
   arma::cube betaout = gamloopFista2(betaini, Y, Z, lambda, tol, YMean.t(), ZMean.t(), betaini1, k, p, tk, pen_own, only_lag1);
-  
+
   return(betaout);
 }
 
@@ -159,7 +158,7 @@ uvec bbsubs(const int& j, const int& k, const int& p)
   for(int i=1;i<p;++i){
     bb(i)=j+k*(i);
   }
-  
+
   return(bb);
 }
 
@@ -175,9 +174,9 @@ rowvec proxcppelem(const arma::colvec& v2, const int& L, const double& lambda,
                    const uvec& res1, const arma::colvec& w){
   arma::colvec r =v2;
   for(int i=(L-1); i>=0;--i){
-    
+
     uvec res=vsubscppelem(i+1,L);
-    
+
     if(norm(r(res)/(lambda*w(i)),"fro")<1+1e-8){
       r(res)=zeros(res.n_elem);
     }else{
@@ -210,17 +209,17 @@ arma::rowvec prox2(const arma::colvec& v, const double& lambda, const int& k, co
 // }
 
 uvec ind(int n2,int m){
-  
+
   std::vector<int> subs;
-  
+
   for(int i =0 ; i<n2;++i){
-    
+
     subs.push_back(i);
-    
+
   }
-  
+
   subs.erase(subs.begin()+m);
-  
+
   return(conv_to<uvec>::from(subs));
 }
 
@@ -235,7 +234,7 @@ arma::mat FistaElem(const arma::mat& Y,const arma::mat& Z, const arma::mat& phi,
   uvec res1=ind(p,0);
   arma::colvec w(p);
   w.ones();
-  
+
   for(int i=0;i<k;++i)
   {
     j=1;
@@ -247,14 +246,14 @@ arma::mat FistaElem(const arma::mat& Y,const arma::mat& Z, const arma::mat& phi,
     while(thresh>eps)
     {
       v=phiOLD+((j-2)/(j+1))*(phiOLD-phiOLDOLD);
-      
+
       phiR=prox2(vectorise(v)+tk*vectorise((trans(Y.col(i))-v*Z)*trans(Z)),tk*lambda,k,p,res1,w);
-      
+
       thresh=max(abs(phiR-v));
       phiOLDOLD=phiOLD;
       phiOLD=phiR;
       j+=1;
-      
+
     }
     phiFin.row(i)=phiR;
   }
@@ -264,13 +263,13 @@ arma::mat FistaElem(const arma::mat& Y,const arma::mat& Z, const arma::mat& phi,
 arma::cube gamloopElem2(const arma::cube &bcube, const arma::mat& Y,const arma::mat& Z, const arma::colvec& gammgrid, const double& eps,
                         const arma::colvec& YMean2, const arma::colvec& ZMean2, arma::mat &B1, const int& k, const int& p, const double& tk,
                         const int& flag_restart_opt = 1){
-  
+
   arma::mat B1F2 = B1;
   int ngridpts = bcube.n_slices;
   arma::cube bcube2(k, k*p + 1, ngridpts);
   bcube2.fill(0);
   colvec nu=zeros<colvec>(k);
-  
+
   int i;
   B1 = bcube.slice(0);
   for (i=0; i<ngridpts;++i) {
@@ -279,7 +278,7 @@ arma::cube gamloopElem2(const arma::cube &bcube, const arma::mat& Y,const arma::
     nu = YMean2 - B1*ZMean2;
     bcube2.slice(i) = mat(join_horiz(nu, B1));
   }
-  
+
   return(bcube2);
 }
 
@@ -291,7 +290,7 @@ arma::cube HVARElemAlgcpp(const arma::cube &beta, const arma::mat& trainY, const
   int g = beta.n_slices;
   arma::mat YMean = mean(trainY);
   arma::mat ZMean = mean(trainZ.t());
-  
+
   arma::mat Y = zeros(n, k);
   arma::mat trainZt = trainZ.t();
   arma::mat Z = zeros(n, k*p);
@@ -300,20 +299,20 @@ arma::cube HVARElemAlgcpp(const arma::cube &beta, const arma::mat& trainY, const
     Z.row(i) = trainZt.row(i)  - ZMean ;
   }
   Z = Z.t();
-  
+
   // // Step size
   // vec eigval;
   // arma::mat eigvec;
   // const arma::mat Zt=Z*trans(Z);
   // eig_sym(eigval, eigvec, Zt);
   // double tk = 1/max(eigval);
-  // 
+  //
   // Rcpp::Rcout << "tk computed " << tk << std::endl;
-  
+
   arma::mat betaini1 = beta.subcube(0, 1, 0, k-1, k*p + 1 - 1, 0);
   const arma::cube betaini = beta.subcube(0, 1, 0, k-1, k*p + 1 - 1, g-1);
   arma::cube betaout = gamloopElem2(betaini, Y, Z, lambda, tol, YMean.t(), ZMean.t(), betaini1, k, p, tk, flag_restart_opt);
-  
+
   return(betaout);
 }
 
@@ -321,7 +320,7 @@ arma::cube HVARElemAlgcpp(const arma::cube &beta, const arma::mat& trainY, const
 bool moveup_LGSearch_cpp(const arma::mat &param){
   int n = param.n_rows;
   int k = param.n_cols;
-  
+
   for (int i=0; i<n; i++){
     for (int j=0; j<k; j++){
       if (param(i, j) != 0) return(false);
@@ -331,13 +330,13 @@ bool moveup_LGSearch_cpp(const arma::mat &param){
 }
 
 
-double LGSearch_cpp(const double& gstart, const arma::mat &Y, const arma::mat &Z, 
-                    arma::cube beta, const int& estim, const int& k, const int& p, const bool& pen_own, 
+double LGSearch_cpp(const double& gstart, const arma::mat &Y, const arma::mat &Z,
+                    arma::cube beta, const int& estim, const int& k, const int& p, const bool& pen_own,
                     const bool& only_lag1, const double& tk) {
   double lambdah = gstart;
   double lambdal = 0.0;
   arma::mat param;
-  
+
   while (std::abs(lambdah - lambdal) > 0.00001){
     double lambda = (lambdah + lambdal)/2;
     arma::colvec lvec(1);
@@ -350,25 +349,24 @@ double LGSearch_cpp(const double& gstart, const arma::mat &Y, const arma::mat &Z
       beta = HVARElemAlgcpp(beta, Y, Z, lvec, 0.0001, p, tk);
       param = beta.slice(0).cols(1, k*p);
     }
-    
+
     bool move_up = moveup_LGSearch_cpp(param);
     if (move_up) lambdah = lambda;
     else lambdal = lambda;
-    
+
   }
-  
+
   return(lambdah);
 }
 
 double VAR_ic(const arma::mat& res, const arma::mat& coef, const int& selection){
-  // selection : 1 bic; 2 aic; 3 hq
-  
+  // selection : 1 bic; 2 aic; 3 hq, anything else also bic
   arma::vec coef_nz = nonzeros(coef);
   double df = coef_nz.size();
   double tt = res.n_rows;
   arma::mat Omega = cov(res);
   double ic;
-  
+
   if(selection==1){
     ic = log(det(Omega)) + (log(tt)/tt) * df;
   }
@@ -377,39 +375,41 @@ double VAR_ic(const arma::mat& res, const arma::mat& coef, const int& selection)
   }
   if(selection==3){
     ic = log(det(Omega)) + (2*log(log(tt))/tt) * df;
+  }else{
+    ic = log(det(Omega)) + (log(tt)/tt) * df;;
   }
   return(ic);
 }
 
-VAR_out HVAR(const arma::mat& fullY, const arma::mat& fullZ, const int& p, const int& k, 
-             const arma::colvec& lambda, const double& eps, const int& pen, const bool& pen_own, 
+VAR_out HVAR(const arma::mat& fullY, const arma::mat& fullZ, const int& p, const int& k,
+             const arma::colvec& lambda, const double& eps, const int& pen, const bool& pen_own,
              const bool& only_lag1, const double& tk){
   // fullY matrix with tt rows and k columns
   // fullZ matrix with kp rows and tt columns
   // pen 1: L1; 2: HLag
-  
+
   arma::cube betas(k, k*p+1, 1, fill::zeros);
   arma::cube Phis(k, k*p+1, 1);
-  
+
   if(pen==1){
     Phis = lassoVARFistcpp(betas, fullY, fullZ, lambda, eps, p, pen_own, only_lag1, tk);
   }
-  
+
   if(pen==2){
     Phis = HVARElemAlgcpp(betas, fullY, fullZ, lambda, eps, p, tk);
   }
-  
+
   const arma::mat fullZi = join_horiz(ones(fullZ.n_cols), fullZ.t());
   VAR_out out;
   out.resid = (fullY.t() - Phis.slice(0)*fullZi.t()).t();
   arma::mat coef = Phis.slice(0);
   out.coef = coef.submat(0, 1, k-1,p*k);
-  
+
   return out;
   // return Rcpp::List::create(
   //   Rcpp::Named("resid") = resid,
   //   Rcpp::Named("coef") = coef.submat(0, 1, k-1,p*k));
-  
+
   // output slot coef has (k) rows and (kp) columns!
 }
 
@@ -423,30 +423,30 @@ arma::vec LambdaGridE(double gran1, double gran2, arma::mat Y, arma::mat Z, int 
   // gran1 : ratio lambda_max/lambda_min
   // gran2 : number of lambdas
   // pen 1: L1; 2: HLag
-  
+
   arma::vec lambda_starts(k);
   arma::mat crossprod;
   double lambda_start;
-  
+
   if(pen==1){
     crossprod = Y.t()*Z.t();
     lambda_start = crossprod.max();
   }
-  
+
   if(pen==2){
     for(int i=0; i < k;++i){
       lambda_starts(i) = arma::norm(Z *Y.col(i), 2);
     }
     lambda_start = lambda_starts.max();
   }
-  
+
   arma::cube betas(k, k*p+1, 1, fill::zeros);
-  
+
   lambda_start = LGSearch_cpp(lambda_start, Y, Z, betas, pen, k, p, pen_own, only_lag1, tk);
-  
+
   arma::vec lambda_grid = seq_default(log(lambda_start), log(lambda_start/gran1), gran2);
   lambda_grid = exp(lambda_grid);
-  
+
   return(lambda_grid);
 }
 
@@ -454,7 +454,7 @@ arma::vec LambdaGridE(double gran1, double gran2, arma::mat Y, arma::mat Z, int 
 arma::mat lag_matrix(const arma::mat& x, const int& p, const bool& trim) {//step 3 in the bootstrap algorithm: used with trim=false to make the regressor matrix
   const int n = x.n_rows;
   const int k = x.n_cols;
-  arma::mat lag_x = arma::mat(n, k * p, fill::zeros); 
+  arma::mat lag_x = arma::mat(n, k * p, fill::zeros);
   for (int j = 0; j < p; j++) {
     lag_x.submat(j + 1, k * j, n - 1, k * (j + 1) - 1) = x.rows(0, n - j - 2);
   }
@@ -488,12 +488,12 @@ double Andrews91_truncation(const arma::mat& What, const unsigned int& T_, const
 arma::mat LRVestimator(const arma::mat& U, const arma::mat& X, const double& LRVtrunc, const double& T_multiplier){
   // U : T_ by d matrix of VAR residuals for VAR with d time series
   // X : T_ by N matrix of VAR predictors, for a VAR with d time series and p lags, N=dp
-  
+
   const unsigned int& d = U.n_cols; // number of time series
   const unsigned int& N = X.n_cols; // N is number of predictor variables (pxd in VAR)
   const unsigned int& T_ = X.n_rows; // number of time points
   const unsigned int& Nd = N*d; // dimension of the long-run variance
-  
+
   arma::mat Omegahat(Nd, Nd, fill::zeros);
   arma::mat What(T_, Nd);
   arma::mat Xi_ell(Nd, Nd);
@@ -529,52 +529,52 @@ arma::mat LRVestimator(const arma::mat& U, const arma::mat& X, const double& LRV
   return(Omegahat);
 }
 
-VAR_select_out selectPI(const arma::vec lambda_grid, const arma::mat Y, const arma::mat VAR_lags, const int& p, const int& k, 
-                        const double& eps, const int& pen, const bool& pen_own, const bool& only_lag1, const double& c, 
+VAR_select_out selectPI(const arma::vec lambda_grid, const arma::mat Y, const arma::mat VAR_lags, const int& p, const int& k,
+                        const double& eps, const int& pen, const bool& pen_own, const bool& only_lag1, const double& c,
                         const unsigned int K, double improvement_thresh, unsigned int B, const double& alpha, const double& tk){
   // c constant for plug-in approach. Consider 0.4/0.8
   // K is the number of iterations of the plug-in approach
   // improvement_thresh if the % change in lambda is less than this, stop iterating
   // B number of simulations used to estimate the quantiles of the Gaussian maximum
   // alpha: alpha quantile of the Gaussian maximum to be considered
-  
+
   // Plug-in approach to select one lambda for the VAR
-  
-  arma::mat LRCovariance; 
+
+  arma::mat LRCovariance;
   double lambda_old = 0; // need double to check convergence
   lambda_old = lambda_grid(0);
   arma::colvec lambda_old_vec; // need vec as input to HVAR
   lambda_old_vec = lambda_grid(0);
   VAR_out HVAR_constant;
   HVAR_constant =  HVAR(Y, VAR_lags.t(), p, k, lambda_old_vec, eps, pen, true, false, tk); // get residuals from constant only model
-  arma::mat uhat = HVAR_constant.resid; 
-  
+  arma::mat uhat = HVAR_constant.resid;
+
   const unsigned int& d = uhat.n_cols; // number of time series
   const unsigned int& N = VAR_lags.n_cols; // N is number of predictor variables (pxd in VAR)
   const unsigned int& T_ = VAR_lags.n_rows; // number of time points
   const unsigned int& Nd = N*d; // dimension of the long-run variance
-  
-  double lambda;
+
+  double lambda = 0;
   arma::colvec lambda_vec(1);
   lambda_vec(0) = 0;
   VAR_out HVAR_fit;
   arma::vec Gmax(B);
   arma::mat Gs;
-  arma::vec Gmeans(Nd); 
+  arma::vec Gmeans(Nd);
   double cutoff;
   arma::vec eigval(Nd);
   arma::mat eigvec(Nd,Nd);
   arma::mat sqrt_cov(Nd,Nd);
   arma::mat sqrt_diag_eigval(Nd,Nd,fill::zeros);
   arma::mat random_gaussians=randn(Nd,B);
-  
+
   //unsigned int iteration=K;
-  
+
   //loop where we iterate to find the best lambda
-  for(unsigned int ik=0; ik< K; ik++){ 
-    
+  for(unsigned int ik=0; ik< K; ik++){
+
     // Rcpp::Rcout << "iteration " << ik << std::endl;
-    
+
     LRCovariance = LRVestimator(uhat, VAR_lags, 0, 0); // returns an Nd by Nd matrix
 
     eig_sym(eigval, eigvec, LRCovariance);
@@ -584,7 +584,7 @@ VAR_select_out selectPI(const arma::vec lambda_grid, const arma::mat Y, const ar
     }
 
     sqrt_cov=eigvec*sqrt_diag_eigval;
-    
+
     Gs=sqrt_cov*random_gaussians; //generate the correlated gaussians
 
     for(unsigned int b=0; b<B; b++){
@@ -595,31 +595,31 @@ VAR_select_out selectPI(const arma::vec lambda_grid, const arma::mat Y, const ar
     cutoff=Gmax(B*(1-alpha)); //1-alpha quantile of the randomly generated data
     lambda=c*cutoff*double(sqrt(double(T_))); ///not yet multiplying by 4 here
     lambda_vec(0) = lambda;
-    
+
     // Rcpp::Rcout << "lambda " << lambda << std::endl;
-    
+
     if(abs(lambda-lambda_old)/lambda_old<improvement_thresh){ //Check if the improvement is big enough
       //iteration=k;
       ik=K; //no more loops after this
     }
-    
+
     HVAR_fit =  HVAR(Y, VAR_lags.t(), p, k, lambda_vec, eps, pen, pen_own, only_lag1, tk); // get residuals from sparse VAR
     uhat = HVAR_fit.resid;
     lambda_old = lambda;
     lambda_old_vec = lambda_vec;
-    
+
   }
-  
+
   const arma::mat coef = HVAR_fit.coef;
   const arma::mat resid = HVAR_fit.resid;
-  
+
   VAR_select_out out;
   out.coef = coef.t();
   out.resid = resid;
   out.lambda = lambda;
   out.lambdas = lambda_grid;
-  
-  return out; 
+
+  return out;
 }
 
 // added by Robert
@@ -755,7 +755,7 @@ arma::mat coordinate_descent_covariance(const arma::mat& X, const arma::colvec& 
         temp_Active_set(active_length-1)=j;
         Active_set=sort(temp_Active_set); //sorting seems to make it faster for some reason
       }
-      
+
     }
     Nonactive_set=linspace<arma::uvec>(0,N-1,N); Nonactive_set.shed_rows(Active_set); //update nonactive set
     change=opt_threshold+1;
@@ -799,16 +799,16 @@ arma::mat lasso(const arma::mat& X, const arma::colvec& y, const arma::vec& grid
   return(betahats);
 }
 
-arma::mat lasso_weighted(const arma::mat& X, const arma::colvec& y, const arma::vec& grid, const arma::vec& weights, 
+arma::mat lasso_weighted(const arma::mat& X, const arma::colvec& y, const arma::vec& grid, const arma::vec& weights,
                             const double& opt_threshold){
-  const arma::mat X_weighted = X.each_row() / weights.t(); 
+  const arma::mat X_weighted = X.each_row() / weights.t();
   const arma::mat betahats = lasso(X_weighted, y, grid, opt_threshold);
   const arma::mat beta = betahats.each_col() / weights;
   return betahats;
 }
 
-arma::mat partial_lasso_weighted(const arma::mat& X, const arma::colvec& y, 
-                                            const arma::uvec& H, const bool& partial, 
+arma::mat partial_lasso_weighted(const arma::mat& X, const arma::colvec& y,
+                                            const arma::uvec& H, const bool& partial,
                                             const arma::vec& weights, const arma::vec& grid,
                                             const double& opt_threshold){ //identical to partial_lasso(), except it calls lasso_weighted() in place of lasso().
   const unsigned int T_ = X.n_rows;
@@ -834,10 +834,10 @@ arma::mat partial_lasso_weighted(const arma::mat& X, const arma::colvec& y,
     betahats = lasso_weighted(X, y, grid, weights, opt_threshold);
   }
   return(betahats);
-} 
+}
 
-VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p, const double& eps, 
-                        const bool& pen_own, const bool& only_lag1, const double& c, 
+VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p, const double& eps,
+                        const bool& pen_own, const bool& only_lag1, const double& c,
                         const unsigned int K){
   // c constant for plug-in approach. Paper says to take 1.1 but we can play around with it
   // K is the number of iterations of the plug-in approach. Paper says 15.
@@ -845,7 +845,7 @@ VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p,
 //  const unsigned int& N = VAR_lags.n_cols; // N is number of predictor variables (pxd in VAR)
   const unsigned int T_ = Y.n_rows; // number of time points
   const unsigned int N = Y.n_cols; // number of seris
-  
+
   // set up the lambda that is always used
   const double gamma_n = 0.1 / log(double(std::max(T_, p*N)));
   const double gaussian_quantile = R::qnorm(1 - gamma_n / double(2.0 * pow(N, 2) * p), 0, 1, true, false);
@@ -854,10 +854,10 @@ VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p,
 
   arma::mat out_resid(T_, N);
   arma::mat out_coef(p*N, N);
-  
+
   const arma::mat Yd = Y.each_row() - mean(Y, 0);
   const arma::mat Z = lags.each_row() - mean(lags, 0);
-  
+
   const arma::mat Z_sq = pow(Z,2);
 
   bool partial = true;
@@ -870,7 +870,7 @@ VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p,
     y = Yd.col(i);
     // set up which variables are unpenalized in this equation
     if (!pen_own && only_lag1){
-      H = {i}; 
+      H = {i};
     } else if (!pen_own && !only_lag1){
       H = linspace<uvec>(1 + i, (p - 1) * N + i, p);
     } else {
@@ -886,29 +886,29 @@ VAR_select_out selectTF(const arma::mat& Y, const arma::mat& lags, const int& p,
     out_resid.col(i) = e;
     out_coef.col(i) = beta;
   }
-  
+
   VAR_select_out out;
   out.coef = out_coef;
   out.resid = out_resid;
   out.lambda = lambda_star(0);
 
-  return out; 
+  return out;
 }
 // end of added by Robert
 
 VAR_select_out selectIC(const arma::mat Y, const arma::mat VAR_lags, const int& p,  const double& nbr_lambdas,
                         const arma::vec lambda_grid, const double& eps, const int& selection, const int& pen, const bool& pen_own,
                         const bool& only_lag1, const double& tk){
-  
+
   const int k = Y.n_cols;
   const int tt = Y.n_rows;
-  
+
   // Non-plug-in approach
   arma::cube Phis(k, k*p, nbr_lambdas, fill::zeros);
   arma::cube resids(tt, k, nbr_lambdas, fill::zeros);
   arma::vec ics(nbr_lambdas, fill::zeros);
   arma::colvec lambda;
-  
+
   VAR_out HVAR_fit;
   for (int il = 0; il < nbr_lambdas; il++){
     lambda = lambda_grid(il);
@@ -917,26 +917,26 @@ VAR_select_out selectIC(const arma::mat Y, const arma::mat VAR_lags, const int& 
     resids.slice(il) = HVAR_fit.resid;
     ics(il) = VAR_ic(HVAR_fit.resid, HVAR_fit.coef, selection);
   }
-  
+
   const int lambda_opt_index = ics.index_min();
   const arma::mat coef = Phis.slice(lambda_opt_index);
   double lambda_opt = 0;
   lambda_opt = lambda_grid[lambda_opt_index];
-  
+
   VAR_select_out out;
 
   out.coef = coef.t();
   out.resid = resids.slice(lambda_opt_index);
   out.lambda = lambda_opt;
   out.lambdas = lambda_grid;
-  
+
   return out;
 }
 
 VAR_out sparseVAR(arma::mat Y, const int& p, const bool& trim, const int& pen, const double& nbr_lambdas, //step 3 in bootstrap algorithm: estimation of the VAR by lasso
-                  const double& lambda_ratio, const double& eps, const int& selection, 
+                  const double& lambda_ratio, const double& eps, const int& selection,
                   const bool& pen_own, const bool& only_lag1,
-                  const double& c, 
+                  const double& c,
                   const unsigned int K, double improvement_thresh, unsigned int Nsim, const double& alpha){
   // Y: matrix (tt) x k with tt observations and k the number of variables
   // p: VAR lag order
@@ -953,17 +953,17 @@ VAR_out sparseVAR(arma::mat Y, const int& p, const bool& trim, const int& pen, c
   // improvement_tresh: treshhold improvement plug-in approach, only relevant if selection=4
   // Nsim: number of simulations plug-in approach, only relevant if selection=4
   // alpha: quantile for plug-in approach, only relevant if selection=4
-  
+
   const int k = Y.n_cols;
   int tt = Y.n_rows;
-  
+
   const arma::mat VAR_lags = lag_matrix(Y, p, trim); //step 3 in bootstrap algorithm, lags are padded with 0
-  
+
   if(trim){
     Y = Y.submat(p, 0, tt-1, k-1);
     tt = Y.n_rows;
   }
-  
+
   // Computation of the step size
   arma::mat ZMean = mean(VAR_lags);
   arma::mat trainZt = VAR_lags;
@@ -972,7 +972,7 @@ VAR_out sparseVAR(arma::mat Y, const int& p, const bool& trim, const int& pen, c
     Z.row(i) = VAR_lags.row(i)  - ZMean ;
   }
   Z = Z.t();
-  
+
   // Step size
   vec eigval;
   arma::mat eigvec;
@@ -981,20 +981,20 @@ VAR_out sparseVAR(arma::mat Y, const int& p, const bool& trim, const int& pen, c
   double tk = 1/max(eigval);
   // End computation of the step size
 
-  
+
   const arma::vec lambda_grid = LambdaGridE(lambda_ratio, nbr_lambdas, Y, VAR_lags.t(), pen, p, k, TRUE, TRUE, tk); // always penalize own lags to determine lambda grid
-  
+
   VAR_select_out VARselection;
-  
+
   if(selection==4){// Plug-in approach
-    VARselection = selectPI(lambda_grid, Y, VAR_lags, p, k, eps, pen, pen_own, only_lag1, c, K, improvement_thresh, Nsim, alpha, tk); //step 4 in bootstrap algorithm: 
+    VARselection = selectPI(lambda_grid, Y, VAR_lags, p, k, eps, pen, pen_own, only_lag1, c, K, improvement_thresh, Nsim, alpha, tk); //step 4 in bootstrap algorithm:
   }else if(selection==5){// Theoretically founded approach
     VARselection = selectTF(Y, VAR_lags, p, eps, pen_own, only_lag1, c, K);
   }else{ // IC approach
     VARselection = selectIC(Y, VAR_lags, p, nbr_lambdas, lambda_grid, eps, selection, pen, pen_own, only_lag1, tk);
   }
-  
-  VAR_out out; 
+
+  VAR_out out;
   out.coef = VARselection.coef;
   out.resid = VARselection.resid;
   ///////////////////////remove
@@ -1006,7 +1006,7 @@ VAR_out sparseVAR(arma::mat Y, const int& p, const bool& trim, const int& pen, c
 
 // [[Rcpp::export]]
 Rcpp::List sparseVAR_R(arma::mat Y, const int& p, const bool& trim, const int& pen, const double& nbr_lambdas,
-                       const double& lambda_ratio, const double& eps, const int& selection, const double& c=0.8, 
+                       const double& lambda_ratio, const double& eps, const int& selection, const double& c=0.8,
                        const unsigned int K = 15, double improvement_thresh = 0.01, unsigned int Nsim=1000, const double& alpha = 0.05,
                        const bool& pen_own = true, const bool& only_lag1 = false){
   // Y: matrix (tt) x k with tt observations and k the number of variables
@@ -1024,9 +1024,9 @@ Rcpp::List sparseVAR_R(arma::mat Y, const int& p, const bool& trim, const int& p
   // alpha: quantile for plug-in approach, only relevant if selection=4
   // pen_own: boolean: true if own lags are to be penalized, false if they should be unpenalized
   // only_lag1 : boolean, only relevant if pen_own = false : TRUE if only first lag should be unpenalized, FALSE all own lags should be unpenalized
-  
+
   VAR_out out = sparseVAR(Y, p, trim, pen, nbr_lambdas, lambda_ratio, eps, selection, pen_own, only_lag1, c, K, improvement_thresh, Nsim, alpha);
-  
+
   return Rcpp::List::create(
     Rcpp::Named("coef") = out.coef,
     Rcpp::Named("resid") = out.resid

@@ -32,8 +32,8 @@ prop <- 0.5
 for(m in 1:length(mus)){
   pars <- expand.grid(mean = mus[m], prop = prop, n = n, N = N, DGP = type)
   out <- simulations(pars = pars, boot = boot, mu0 = mu0, sim = sim, B = B, level = level, p = 0, l = 0,
-                     abs_val = abs_val, standardize = standardize, 
-                     parallel_sims = parallel_sims, n_cores = n_cores)
+                     abs_val = abs_val, standardize = standardize,
+                     parallel_sims = parallel_sims)
   reject <- out$reject
   tuning <- out$tuning
   timing <- out$timing

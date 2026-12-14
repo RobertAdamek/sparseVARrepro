@@ -11,7 +11,7 @@ struct progress {
 private:
   const int max;
   const bool show_progress;
-  int counter;
+  unsigned int counter;
   int step_counter;
   std::thread::id main_id;
   tthread::mutex m;
@@ -140,7 +140,7 @@ void VAR_root_bound(VAR_out& V, const arma::mat& y, const double& max_EV = 0.999
   const arma::vec A_EV = abs(eigval);
   const double M = max_EV / A_EV(0);
   if (M < 1) {
-    for (int i = 0; i < p; i++) {
+    for (unsigned int i = 0; i < p; i++) {
       V.coef.rows(i * k, (i + 1) * k - 1) *= pow(M, i + 1);
     }
     arma::mat lags_y = lag_matrix(y, p, false);
@@ -149,11 +149,11 @@ void VAR_root_bound(VAR_out& V, const arma::mat& y, const double& max_EV = 0.999
 }
 
 int VAR_determine_p(const arma::mat& x, const int& pmax = 10, const int& criterion = 1){
-  // criterion : 1 bic; 2 aic; 3 hq
+  // criterion : 1 bic; 2 aic; 3 hq, anything else is also bic
 
   const int n = x.n_rows;
   const int k = x.n_cols;
-  double C_T;
+  double C_T = log(n);
 
   if (criterion == 1){ //BIC
     C_T = log(n);
@@ -223,17 +223,17 @@ arma::mat sorted_stats(const arma::mat& y, const bool& abs_val = true,
 // [[Rcpp::export]]
 arma::mat gen_VAR(const arma::mat& u, const arma::mat& ar,
                   const arma::mat& init, const bool& include_init = false){
-  const int T = u.n_rows;
-  const int k = ar.n_cols;
-  const int p = ar.n_rows / k;
+  const unsigned int T = u.n_rows;
+  const unsigned int k = ar.n_cols;
+  const unsigned int p = ar.n_rows / k;
   arma::mat y = zeros(T + p, k);
-  if (init.n_rows == p & init.n_cols == k) {
+  if ((init.n_rows == p) & (init.n_cols == k)) {
     y.rows(0, p - 1) = init;
   } else {
     y.rows(0, p - 1).fill(init(0, 0));
   }
   arma::rowvec lags_y;
-  for (int iT = 0; iT < T; iT++) { //step 8 of the bootstrap algorithm
+  for (unsigned int iT = 0; iT < T; iT++) { //step 8 of the bootstrap algorithm
     lags_y = lag_matrix(y.rows(iT, iT + p), p, false).tail_rows(1);
     y.row(iT + p) = lags_y * ar + u.row(iT);
   }
@@ -257,7 +257,7 @@ arma::cube sim_cube_norm(const arma::mat& Sigma, const unsigned int& T, const un
   arma::mat M(N, N);
   arma::vec l(N);
   eig_sym(l, M, Sigma);
-  for(int w=0; w<l.n_elem; w++){
+  for(unsigned int w=0; w<l.n_elem; w++){
     if(l(w)<0){
       l(w) = 0.0;
     }
@@ -581,7 +581,7 @@ tune tuning_parameters(const int& boot, const int& p, const int& l, const arma::
   double l_unrounded;
   tune tune;
   unsigned int T = x.n_rows;
-  if (boot == 1 | boot == 2 | boot == 6){
+  if ((boot == 1) | (boot == 2) | (boot == 6)){
     if (p == 0) {
       tune.p = VAR_determine_p(x);
     } else {
@@ -679,7 +679,7 @@ boot_out boot_means(const arma::mat& x, const arma::vec& mu0, const int& boot,
   }
 
   l_int = round(pars.l);
-  if (boot == 1 | boot == 2 | boot == 6) {
+  if ((boot == 1) | (boot == 2) | (boot == 6)) {
     if (penalization != -1) {
       out_boot.par = pars.p;
       out = VAR_estimation(xd, pars.p, penalization, nbr_lambdas, lambda_ratio, selection,

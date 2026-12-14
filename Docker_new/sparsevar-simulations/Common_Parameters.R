@@ -17,7 +17,6 @@ boot <- c("VAR-L1-unpen-own-BIC",
           "VAR-GP-unpen-own-TF-11")
 # parallel
 parallel_sims <- TRUE
-n_cores <- 7
 # test statistic is absolute value
 abs_val <- TRUE
 # naive standardization

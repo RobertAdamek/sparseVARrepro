@@ -10,11 +10,11 @@ pkg_names <- sub("_.*$", "", tarballs)
 pkg_versions <- sub('.*_', '', tarballs); pkg_versions <- sub(".tar.gz.*$", "", pkg_versions)
 for(i in 1:length(tarballs)){
   remotes::install_version(
-    package = pkg_names[i], 
+    package = pkg_names[i],
     version = pkg_versions[i]
   )
 }
-install.packages(paste0(Packages_folder_path, "/sparseVARboot_0.5.0.tar.gz"), repos = NULL, type = "source")
+install.packages(paste0(Packages_folder_path, "/sparseVARboot_0.6.0.tar.gz"), repos = NULL, type = "source")
 
 # Installing packages directly from the locally saved versions --------------------------------
 local_repo <- paste0("file://", normalizePath(Packages_folder_path, winslash = "/", mustWork = TRUE))
@@ -26,11 +26,10 @@ install.packages(
   type = "source",
   dependencies = c("Depends", "Imports", "LinkingTo")
 )
-install.packages(paste0(Packages_folder_path, "/sparseVARboot_0.5.0.tar.gz"), repos = NULL, type = "source")
 
-# The local copies of packages were downloaded with the following script on 11 December 2026
-#targets <- c("ggplot2", "ggh4x", "reshape2", "parallelly", "Rcpp", "RcppArmadillo", "RcppParallel", "RcppThread")
-# 
+# The local copies of packages were downloaded with the following script on 14 December 2026
+#targets <- c("ggplot2", "ggh4x", "reshape2", "parallelly", "Rcpp", "RcppArmadillo", "RcppParallel", "RcppThread", "this.path", "readxl", "grid")
+#
 #repos <- "https://cloud.r-project.org"
 #deps <- tools::package_dependencies(
 #  packages = targets,
