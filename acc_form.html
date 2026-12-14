@@ -485,7 +485,7 @@ OPTIONAL: Provide any additional details that would be helpful in understanding 
 <div id="abstract-1" class="section level2">
 <h2>Abstract</h2>
 <p>We provide all data and code necessary to reproduce our work in a
-GitHub repository at <a href="https://github.com/RobertAdamek/sparseVARrepro">https://github.com/RobertAdamek/sparseVARrepro</a>
+GitHub repository at <a href="https://github.com/RobertAdamek/sparseVARrepro/tree/revision">https://github.com/RobertAdamek/sparseVARrepro/tree/revision</a>
 <!--
 Provide a short (< 100 words), high-level description of the code. Additional details can be provided in README file(s) accompanying the materials. If no code is provided, please state this and say why (e.g., if the paper contains no computational work).
 --></p>
@@ -533,11 +533,21 @@ Please cite all software packages in the References Section in similar fashion t
 -->
 <div id="primary-software-used" class="section level4">
 <h4>Primary software used</h4>
-<p>R version 4.6.2 <!--
+<ul>
+<li>R version 4.6.2</li>
+<li>Docker Desktop version 4.102.0
+<ul>
+<li>Engine version 29.10.1</li>
+<li>containerd version v2.4.2</li>
+<li>runc version 1.5.3</li>
+<li>docker-init version 0.19.0</li>
+</ul></li>
+</ul>
+<!--
 List key software used here. Include version numbers if not otherwise documented with the materials provided.
 
 For example: R version 4.5.1
---></p>
+-->
 </div>
 <div id="libraries-and-dependencies-used-by-the-code" class="section level4">
 <h4>Libraries and dependencies used by the code</h4>
@@ -611,8 +621,8 @@ presented in the paper (i.e., code is provided that implements the
 method(s))</label></li>
 <li><label><input type="checkbox"></input>All tables and figures in the
 paper</label></li>
-<li><label><input type="checkbox"></input>Selected tables and figures in the
-paper, as explained and justified below:</label></li>
+<li><label><input type="checkbox" checked></input>Selected tables and
+figures in the paper, as explained and justified below:</label></li>
 </ul>
 </div>
 <div id="workflow" class="section level2">
@@ -626,7 +636,9 @@ Check all that apply, and in the case of a Git repository include unique identif
 <ul class="task-list">
 <li><label><input type="checkbox"></input>As part of the paper’s supplementary
 material.</label></li>
-<li><label><input type="checkbox"></input>In this Git repository:</label></li>
+<li><label><input type="checkbox" checked></input>In this Git repository:
+<a href="https://github.com/RobertAdamek/sparseVARrepro/tree/revision">https://github.com/RobertAdamek/sparseVARrepro/tree/revision</a>,
+commit XXX</label></li>
 <li><label><input type="checkbox"></input>Other (please specify):</label></li>
 </ul>
 <!--
@@ -649,8 +661,8 @@ script(s)</label></li>
 <li><label><input type="checkbox"></input>Self-contained Quarto, R Markdown
 file, Jupyter notebook, or other literate programming
 approach</label></li>
-<li><label><input type="checkbox"></input>Text file (e.g., a readme-style
-file) that documents workflow</label></li>
+<li><label><input type="checkbox" checked></input>Text file (e.g., a
+readme-style file) that documents workflow</label></li>
 <li><label><input type="checkbox"></input>Makefile</label></li>
 <li><label><input type="checkbox"></input>Other (more detail in
 <em>Instructions</em> below)</label></li>
@@ -671,7 +683,7 @@ desktop machine:</p>
 <li><label><input type="checkbox"></input>1-10 minutes</label></li>
 <li><label><input type="checkbox"></input>10-60 minutes</label></li>
 <li><label><input type="checkbox"></input>1-8 hours</label></li>
-<li><label><input type="checkbox"></input>&gt; 8 hours</label></li>
+<li><label><input type="checkbox" checked></input>&gt; 8 hours</label></li>
 <li><label><input type="checkbox"></input>Not feasible to run on a desktop
 machine, as described here:</label></li>
 </ul>
