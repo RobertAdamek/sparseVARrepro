@@ -1,3 +1,4 @@
+library(sparseVARboot)
 #### DGP1                                              ####
 #### Kock and Callot (2015)                            ####
 #### https://doi.org/10.1016/j.jeconom.2015.02.013     ####
@@ -156,7 +157,7 @@ sim_DGP_VAR <- function(n, N, type = 1, nburn = 50, ...) {
     A <- t(varpars$A)
     Sigma <- varpars$Sigma
   } else if (type == 3) {
-    varpars <- DGP_Kock_D(N = N, ...)
+    varpars <- DGP_Kock_D(N = N, rho = 0.3)
     A <- t(varpars$Phi1)
     Sigma <- varpars$Sigma
   }
