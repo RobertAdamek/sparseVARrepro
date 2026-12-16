@@ -396,10 +396,10 @@ which is Real DGP using national-accounts growth rates. For more details
 about this dataset see:</p>
 <p>Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), “The
 Next Generation of the Penn World Table” American Economic Review,
-105(10), 3150-3182, available for download at <a href="https://www.rug.nl/ggdc/productivity/pwt/related-research">www.ggdc.net/pwt</a>
+105(10), 3150-3182, available for download at <a href="https://www.rug.nl/ggdc/productivity/pwt/related-research">www.ggdc.net/pwt</a></p>
 <!--
 Provide a short (< 100 words), high-level description of the data. Additional details can be provided in README file(s) accompanying the materials.
---></p>
+-->
 </div>
 <div id="availability" class="section level2">
 <h2>Availability</h2>
@@ -429,6 +429,7 @@ other mechanism, described here:</label></p></li>
 </div>
 <div id="non-publicly-available-data" class="section level3">
 <h3>Non-publicly available data</h3>
+<p>None used</p>
 <!--
 The Journal of the American Statistical Association requires authors to make data accompanying their papers available to the scientific community except in cases where: 1) public sharing of data would be impossible, 2) a synthetic/facsimile dataset in the same format as the real data is provided (recognizing that results may differ substantially from the real data analyses), and 3) the scientific value of the results and methods outweigh the lack of reproducibility.
 
@@ -551,6 +552,181 @@ For example: R version 4.5.1
 </div>
 <div id="libraries-and-dependencies-used-by-the-code" class="section level4">
 <h4>Libraries and dependencies used by the code</h4>
+<p>Below is a list of all R packages we used, and their dependencies,
+along with their version numbers. We include tarballs of these packages
+in the GitHub repository, with a script to install them. We also use and
+provide our package “sparseVARboot”, which implements our proposed
+method.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Package name</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>cellranger</td>
+<td>1.1.0</td>
+</tr>
+<tr class="even">
+<td>cli</td>
+<td>3.6.6</td>
+</tr>
+<tr class="odd">
+<td>cpp11</td>
+<td>0.5.5</td>
+</tr>
+<tr class="even">
+<td>crayon</td>
+<td>1.5.3</td>
+</tr>
+<tr class="odd">
+<td>farver</td>
+<td>2.1.2</td>
+</tr>
+<tr class="even">
+<td>ggh4x</td>
+<td>0.3.1</td>
+</tr>
+<tr class="odd">
+<td>ggplot2</td>
+<td>4.0.5</td>
+</tr>
+<tr class="even">
+<td>glue</td>
+<td>1.8.1</td>
+</tr>
+<tr class="odd">
+<td>gtable</td>
+<td>0.3.6</td>
+</tr>
+<tr class="even">
+<td>hms</td>
+<td>1.1.4</td>
+</tr>
+<tr class="odd">
+<td>isoband</td>
+<td>0.3.0</td>
+</tr>
+<tr class="even">
+<td>labeling</td>
+<td>0.4.3</td>
+</tr>
+<tr class="odd">
+<td>lifecycle</td>
+<td>1.0.5</td>
+</tr>
+<tr class="even">
+<td>magrittr</td>
+<td>2.0.5</td>
+</tr>
+<tr class="odd">
+<td>parallelly</td>
+<td>1.50.0</td>
+</tr>
+<tr class="even">
+<td>pillar</td>
+<td>1.11.1</td>
+</tr>
+<tr class="odd">
+<td>pkgconfig</td>
+<td>2.0.3</td>
+</tr>
+<tr class="even">
+<td>plyr</td>
+<td>1.8.9</td>
+</tr>
+<tr class="odd">
+<td>prettyunits</td>
+<td>1.2.0</td>
+</tr>
+<tr class="even">
+<td>progress</td>
+<td>1.2.3</td>
+</tr>
+<tr class="odd">
+<td>R6</td>
+<td>2.6.1</td>
+</tr>
+<tr class="even">
+<td>RColorBrewer</td>
+<td>1.1-3</td>
+</tr>
+<tr class="odd">
+<td>Rcpp</td>
+<td>1.1.2</td>
+</tr>
+<tr class="even">
+<td>RcppArmadillo</td>
+<td>15.8.0-1</td>
+</tr>
+<tr class="odd">
+<td>RcppParallel</td>
+<td>6.2.1</td>
+</tr>
+<tr class="even">
+<td>RcppThread</td>
+<td>2.4.0</td>
+</tr>
+<tr class="odd">
+<td>readxl</td>
+<td>1.6.0</td>
+</tr>
+<tr class="even">
+<td>rematch</td>
+<td>2.0.0</td>
+</tr>
+<tr class="odd">
+<td>reshape2</td>
+<td>1.4.5</td>
+</tr>
+<tr class="even">
+<td>rlang</td>
+<td>1.3.0</td>
+</tr>
+<tr class="odd">
+<td>S7</td>
+<td>1.0.1</td>
+</tr>
+<tr class="even">
+<td>scales</td>
+<td>1.4.0</td>
+</tr>
+<tr class="odd">
+<td>stringi</td>
+<td>1.8.9</td>
+</tr>
+<tr class="even">
+<td>stringr</td>
+<td>1.6.0</td>
+</tr>
+<tr class="odd">
+<td>this.path</td>
+<td>2.8.0</td>
+</tr>
+<tr class="even">
+<td>tibble</td>
+<td>3.3.1</td>
+</tr>
+<tr class="odd">
+<td>utf8</td>
+<td>1.2.6</td>
+</tr>
+<tr class="even">
+<td>vctrs</td>
+<td>0.7.4</td>
+</tr>
+<tr class="odd">
+<td>viridisLite</td>
+<td>0.4.3</td>
+</tr>
+<tr class="even">
+<td>withr</td>
+<td>3.0.3</td>
+</tr>
+</tbody>
+</table>
 <!--
 List packages (e.g., R or Python packages) and libraries here, including version numbers (e.g., version numbers for any R or Python packages used) if not otherwise documented with the materials provided (e.g., an `renv` lock file or Conda environment file or in a README).
 
@@ -560,6 +736,8 @@ If documented with the materials, indicate here where to find the package and ve
 </div>
 <div id="supporting-systemhardware-requirements-optional" class="section level3">
 <h3>Supporting system/hardware requirements (optional)</h3>
+<p>These results should be reproducible on most commercially available
+PCs with at least 16BG of RAM.</p>
 <!--
 OPTIONAL: System/hardware requirements including operating system with version number, access to cluster, GPUs, etc.
 -->
@@ -571,8 +749,8 @@ OPTIONAL: System/hardware requirements including operating system with version n
 <li><label><input type="checkbox" checked></input>Multi-core
 parallelization on a single machine/node</label>
 <ul>
-<li>Number of cores used: 7. Results do not depend on this choice, and
-it can be adjusted.</li>
+<li>Number of cores used: XXX. This is chosen automatically as the total
+number of cores - 2. Results do not depend on this choice.</li>
 </ul></li>
 <li><label><input type="checkbox"></input>Multi-machine/multi-node
 parallelization</label>
@@ -587,10 +765,9 @@ For more complicated situations, more details can be provided in README file(s) 
 <div id="license" class="section level3">
 <h3>License</h3>
 <ul class="task-list">
-<li><label><input type="checkbox" checked></input>MIT License
-(default)</label></li>
+<li><label><input type="checkbox"></input>MIT License (default)</label></li>
 <li><label><input type="checkbox"></input>BSD</label></li>
-<li><label><input type="checkbox"></input>GPL v3.0</label></li>
+<li><label><input type="checkbox" checked></input>GPL v3.0</label></li>
 <li><label><input type="checkbox"></input>Creative Commons</label></li>
 <li><label><input type="checkbox"></input>Other: (please specify)</label></li>
 </ul>
@@ -619,10 +796,10 @@ paper</label></li>
 <li><label><input type="checkbox"></input>The computational method(s)
 presented in the paper (i.e., code is provided that implements the
 method(s))</label></li>
-<li><label><input type="checkbox"></input>All tables and figures in the
-paper</label></li>
-<li><label><input type="checkbox" checked></input>Selected tables and
-figures in the paper, as explained and justified below:</label></li>
+<li><label><input type="checkbox" checked></input>All tables and figures in
+the paper</label></li>
+<li><label><input type="checkbox"></input>Selected tables and figures in the
+paper, as explained and justified below:</label></li>
 </ul>
 </div>
 <div id="workflow" class="section level2">
@@ -664,12 +841,93 @@ approach</label></li>
 <li><label><input type="checkbox" checked></input>Text file (e.g., a
 readme-style file) that documents workflow</label></li>
 <li><label><input type="checkbox"></input>Makefile</label></li>
-<li><label><input type="checkbox"></input>Other (more detail in
+<li><label><input type="checkbox" checked></input>Other (more detail in
 <em>Instructions</em> below)</label></li>
 </ul>
 </div>
 <div id="instructions" class="section level3">
 <h3>Instructions</h3>
+<p>The following is a copy of the instructions included in the GitHub
+repository <a href="https://github.com/RobertAdamek/sparseVARrepro/tree/revision">https://github.com/RobertAdamek/sparseVARrepro/tree/revision</a>:</p>
+<p>Running code via Docker:</p>
+<ol style="list-style-type: decimal">
+<li>Download the two Docker images for the empirical application and the
+simulations, respectively:
+<ul>
+<li>sparsevar-application.tar (~582MB): <a href="https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing">https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing</a></li>
+<li>sparsevar-simulations.tar (~567MB): <a href="https://drive.google.com/file/d/1W-k6WnvlB1FNsQRvEKYiSWhFqhsn7P-x/view?usp=sharing">https://drive.google.com/file/d/1W-k6WnvlB1FNsQRvEKYiSWhFqhsn7P-x/view?usp=sharing</a></li>
+</ul></li>
+<li>Download and install Docker Desktop from <a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a>.
+<ul>
+<li>Docker Desktop has a user-friendly interface which can also be used
+to do the following steps, but here we provide precise commands you can
+use in your computer’s Terminal/PowerShell.</li>
+</ul></li>
+<li>Start your Terminal/Powershell and navigate to the folder where you
+saved “sparsevar-application.tar” and “sparsevar-simulations.tar”.
+<ul>
+<li>On Windows, you can open PowerShell by opening the start menu
+(pressing the Windows key) and typing <code>powershell</code>. On Mac,
+use Command+Space to search for <code>terminal</code>.</li>
+<li>Your starting working directory (on Windows) is probably “C:”. You
+can tell where you are by looking left of the “&gt;” sign next to your
+flashing input line (it’s “%” in the Mac Terminal).</li>
+<li>If you’re ever lost, the command <code>pwd</code> (print working
+directory) will also tell you where you are.</li>
+<li>To navigate to a specific folder, use <code>cd path\to\folder</code>
+to set that as your working directory. For example, if the file is in
+your default Windows downloads folder, you can get there directly with
+<code>cd C:\Users\yourname\Downloads</code>.</li>
+<li>If you want to quickly return to your home folder, type
+<code>cd ~</code>. “~” is shorthand for “C:”.</li>
+<li>Instead of giving the full address of the folder (the absolute path)
+you can also give the relative path: If you’re currently in “C:”, you
+can just type <code>cd Downloads</code>, because “Downloads” is a folder
+in your working directory.</li>
+<li>To see the contents of the current folder you’re in, <code>ls</code>
+will list all the files and folders, along with some metadata. If you’re
+in the right place, “sparsevar-application.tar” and
+“sparsevar-simulations.tar” should be on the list.</li>
+</ul></li>
+<li>Load the Docker images with
+<code>docker load -i .\sparsevar-application.tar</code> and
+<code>docker load -i .\sparsevar-simulations.tar</code>. This could take
+a few minutes.
+<ul>
+<li>The “.” is shorthand for your current working directory, the same
+way that “~” is shorthand for your home directory.</li>
+</ul></li>
+<li>Check that the images loaded correctly: <code>docker images</code>
+should list all the Docker images you have access to.
+“sparsevar-application” and “sparsevar-simulations” should be on the
+list.</li>
+<li>Create a container that runs the image:
+<code>docker run -v .:/home/output sparsevar-application</code>
+<ul>
+<li>The default command to create a container is
+<code>docker run image-name</code>; but the optional argument “-v
+.:/home/output” will put the simulation outputs/results into your
+current working directory. Without this optional argument, the will not
+produce any output!</li>
+<li>This container could take a few minutes to run. If everything went
+correctly, it should produce the files “country_list_table.tex” and
+“pval_gdp.pdf”.</li>
+</ul></li>
+<li>Create a container that runs the image:
+<code>docker run -v .:/home/output sparsevar-simulations</code>
+<ul>
+<li>This method runs the entire simulation. It should produce a total of
+61 .RData files, and 11 .pdf files.</li>
+<li>If you want to run the simulation in smaller chunks, you can also
+add another optional argument, e.g.:
+<code>docker run -e SCRIPT_NAME=dgp1_size.R -v .:/home/output sparsevar-simulations</code>.
+This runs only the “dgp1_size.R” script.</li>
+<li>There are 11 different scripts, listed below. The scripts beginning
+with “dgp” can be run in any order, but “plot_simulations.R” should be
+run last. For the plotting script to work, the 61 .RData files should be
+in your working directory.</li>
+</ul></li>
+</ol>
 <!--
 Describe how to use the materials provided to reproduce analyses in the manuscript. For more complicated workflows, it is best to provide a short summary here with full  details  provided in README file(s) accompanying the reproducibility materials. If no workflow is provided, please state this and say why (e.g., if the paper contains no computational work).
 -->

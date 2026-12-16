@@ -34,6 +34,7 @@ If box above is checked and if no simulated/synthetic data files are provided by
 In our empirical application, we use data from the Penn World Table version 11.0, available for download at [https://www.rug.nl/ggdc/productivity/pwt/](https://www.rug.nl/ggdc/productivity/pwt/), specifically the variable $RGDP^{NA}$ which is Real DGP using national-accounts growth rates. For more details about this dataset see:
 
 Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table" American Economic Review, 105(10), 3150-3182, available for download at [www.ggdc.net/pwt](https://www.rug.nl/ggdc/productivity/pwt/related-research)
+
 <!--
 Provide a short (< 100 words), high-level description of the data. Additional details can be provided in README file(s) accompanying the materials.
 -->
@@ -61,6 +62,8 @@ If the data are publicly available, see the *Publicly available data* section. O
 -->
 
 ### Non-publicly available data
+
+None used
 
 <!--
 The Journal of the American Statistical Association requires authors to make data accompanying their papers available to the scientific community except in cases where: 1) public sharing of data would be impossible, 2) a synthetic/facsimile dataset in the same format as the real data is provided (recognizing that results may differ substantially from the real data analyses), and 3) the scientific value of the results and methods outweigh the lack of reproducibility.
@@ -154,6 +157,51 @@ For example: R version 4.5.1
 -->
 
 #### Libraries and dependencies used by the code
+Below is a list of all R packages we used, and their dependencies, along with their version numbers. We include tarballs of these packages in the GitHub repository, with a script to install them. 
+We also use and provide our package "sparseVARboot", which implements our proposed method.
+
+| Package name    | Version |
+| -------- | ------- |
+| cellranger    | 1.1.0    |
+| cli           | 3.6.6    |
+| cpp11         | 0.5.5    |
+| crayon        | 1.5.3    |
+| farver        | 2.1.2    |
+| ggh4x         | 0.3.1    |
+| ggplot2       | 4.0.5    |
+| glue          | 1.8.1    |
+| gtable        | 0.3.6    |
+| hms           | 1.1.4    |
+| isoband       | 0.3.0    |
+| labeling      | 0.4.3    |
+| lifecycle     | 1.0.5    |
+| magrittr      | 2.0.5    |
+| parallelly    | 1.50.0   |
+| pillar        | 1.11.1   |
+| pkgconfig     | 2.0.3    |
+| plyr          | 1.8.9    |
+| prettyunits   | 1.2.0    |
+| progress      | 1.2.3    |
+| R6            | 2.6.1    |
+| RColorBrewer  | 1.1-3    |
+| Rcpp          | 1.1.2    |
+| RcppArmadillo | 15.8.0-1 |
+| RcppParallel  | 6.2.1    |
+| RcppThread    | 2.4.0    |
+| readxl        | 1.6.0    |
+| rematch       | 2.0.0    |
+| reshape2      | 1.4.5    |
+| rlang         | 1.3.0    |
+| S7            | 1.0.1    |
+| scales        | 1.4.0    |
+| stringi       | 1.8.9    |
+| stringr       | 1.6.0    |
+| this.path     | 2.8.0    |
+| tibble        | 3.3.1    |
+| utf8          | 1.2.6    |
+| vctrs         | 0.7.4    |
+| viridisLite   | 0.4.3    |
+| withr         | 3.0.3    |
 
 <!--
 List packages (e.g., R or Python packages) and libraries here, including version numbers (e.g., version numbers for any R or Python packages used) if not otherwise documented with the materials provided (e.g., an `renv` lock file or Conda environment file or in a README).
@@ -162,6 +210,7 @@ If documented with the materials, indicate here where to find the package and ve
 -->
 
 ### Supporting system/hardware requirements (optional)
+These results should be reproducible on most commercially available PCs with at least 16BG of RAM.
 
 <!--
 OPTIONAL: System/hardware requirements including operating system with version number, access to cluster, GPUs, etc.
@@ -171,7 +220,7 @@ OPTIONAL: System/hardware requirements including operating system with version n
 
 - [ ] No parallel code used
 - [x] Multi-core parallelization on a single machine/node
-    - Number of cores used: 7. Results do not depend on this choice, and it can be adjusted.
+    - Number of cores used: XXX. This is chosen automatically as the total number of cores - 2. Results do not depend on this choice. 
 - [ ] Multi-machine/multi-node parallelization 
     - Number of nodes and cores used: 
 
@@ -181,9 +230,9 @@ For more complicated situations, more details can be provided in README file(s) 
 
 ### License
 
-- [x] MIT License (default)
+- [ ] MIT License (default)
 - [ ] BSD 
-- [ ] GPL v3.0
+- [x] GPL v3.0
 - [ ] Creative Commons
 - [ ] Other: (please specify)
 
@@ -208,8 +257,8 @@ The provided workflow reproduces:
 
 - [ ] Any numbers provided in text in the paper
 - [ ] The computational method(s) presented in the paper (i.e., code is provided that implements the method(s))
-- [ ] All tables and figures in the paper
-- [x] Selected tables and figures in the paper, as explained and justified below:
+- [x] All tables and figures in the paper
+- [ ] Selected tables and figures in the paper, as explained and justified below:
 
 ## Workflow
 
@@ -243,9 +292,36 @@ Check all that apply
 - [ ] Self-contained Quarto, R Markdown file, Jupyter notebook, or other literate programming approach
 - [x] Text file (e.g., a readme-style file) that documents workflow
 - [ ] Makefile
-- [ ] Other (more detail in *Instructions* below)
+- [x] Other (more detail in *Instructions* below)
 
 ### Instructions
+The following is a copy of the instructions included in the GitHub repository [https://github.com/RobertAdamek/sparseVARrepro/tree/revision](https://github.com/RobertAdamek/sparseVARrepro/tree/revision):
+
+Running code via Docker:
+
+1. Download the two Docker images for the empirical application and the simulations, respectively:
+    - sparsevar-application.tar (~582MB): [https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing](https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing)
+    - sparsevar-simulations.tar (~567MB): [https://drive.google.com/file/d/1W-k6WnvlB1FNsQRvEKYiSWhFqhsn7P-x/view?usp=sharing](https://drive.google.com/file/d/1W-k6WnvlB1FNsQRvEKYiSWhFqhsn7P-x/view?usp=sharing)
+2. Download and install Docker Desktop from [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/).
+    - Docker Desktop has a user-friendly interface which can also be used to do the following steps, but here we provide precise commands you can use in your computer's Terminal/PowerShell.
+3. Start your Terminal/Powershell and navigate to the folder where you saved "sparsevar-application.tar" and "sparsevar-simulations.tar".
+    - On Windows, you can open PowerShell by opening the start menu (pressing the Windows key) and typing `powershell`. On Mac, use Command+Space to search for `terminal`.
+    - Your starting working directory (on Windows) is probably "C:\Users\yourname". You can tell where you are by looking left of the ">" sign next to your flashing input line (it's "%" in the Mac Terminal).
+    - If you're ever lost, the command `pwd` (print working directory) will also tell you where you are.
+    - To navigate to a specific folder, use `cd path\to\folder` to set that as your working directory. For example, if the file is in your default Windows downloads folder, you can get there directly with `cd C:\Users\yourname\Downloads`.
+    - If you want to quickly return to your home folder, type `cd ~`. "~" is shorthand for "C:\Users\yourname".
+    - Instead of giving the full address of the folder (the absolute path) you can also give the relative path: If you're currently in "C:\Users\yourname", you can just type `cd Downloads`, because "Downloads" is a folder in your working directory.
+    - To see the contents of the current folder you're in, `ls` will list all the files and folders, along with some metadata. If you're in the right place, "sparsevar-application.tar" and "sparsevar-simulations.tar" should be on the list.
+4. Load the Docker images with `docker load -i .\sparsevar-application.tar` and `docker load -i .\sparsevar-simulations.tar`. This could take a few minutes.
+    - The "." is shorthand for your current working directory, the same way that "~" is shorthand for your home directory. 
+5. Check that the images loaded correctly: `docker images` should list all the Docker images you have access to. "sparsevar-application" and "sparsevar-simulations" should be on the list.
+6. Create a container that runs the image: `docker run -v .:/home/output sparsevar-application`
+    - The default command to create a container is `docker run image-name`; but the optional argument "-v .:/home/output" will put the simulation outputs/results into your current working directory. Without this optional argument, the will not produce any output!
+    - This container could take a few minutes to run. If everything went correctly, it should produce the files "country_list_table.tex" and "pval_gdp.pdf".
+7. Create a container that runs the image: `docker run -v .:/home/output sparsevar-simulations`
+    - This method runs the entire simulation. It should produce a total of 61 .RData files, and 11 .pdf files.
+    - If you want to run the simulation in smaller chunks, you can also add another optional argument, e.g.: `docker run -e SCRIPT_NAME=dgp1_size.R -v .:/home/output sparsevar-simulations`. This runs only the "dgp1_size.R" script. 
+    - There are 11 different scripts, listed below. The scripts beginning with "dgp" can be run in any order, but "plot_simulations.R" should be run last. For the plotting script to work, the 61 .RData files should be in your working directory. 
 
 <!--
 Describe how to use the materials provided to reproduce analyses in the manuscript. For more complicated workflows, it is best to provide a short summary here with full  details  provided in README file(s) accompanying the reproducibility materials. If no workflow is provided, please state this and say why (e.g., if the paper contains no computational work).
