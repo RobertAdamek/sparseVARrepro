@@ -1,15 +1,13 @@
 Package: sparseVARboot
 Type: Package
-Title: What the Package Does (Title Case)
-Version: 0.4.6
-Author: Who wrote it
-Maintainer: The package maintainer <yourself@somewhere.net>
-Description: More about what it does (maybe more than one line)
-    Use four spaces when indenting paragraphs within the Description.
-License: What license is it under?
+Title: Package implementing the Sparse VAR bootstrap
+Version: 0.6.0
+Author: Stephan Smeekes, Ines Wilms, Robert Adamek
+Maintainer: Robert Adamek <robertadamek94@gmail.com>
+Description: This package implement the Sparse VAR bootstrap as described in the paper "Sparse High-Dimensional Vector Autoregressive Bootstrap", by Robert Adamek, Stephan Smeekes, and Ines Wilms. It is provided as part of a replication package on GitHub at https://github.com/RobertAdamek/sparseVARrepro.
+License: MIT License
 Encoding: UTF-8
-LazyData: true
 Imports: 
     Rcpp, RcppParallel, parallelly
 LinkingTo: Rcpp, RcppArmadillo, RcppParallel, RcppThread
-RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.1.0

@@ -1,0 +1,31 @@
+# Simulation Script
+rm(list=ls())
+
+library(sparseVARboot)
+library(parallel)
+
+#### Sourcing scripts ####
+source("/home/DGP.R") # R-script that collects relevant DGPs
+source("/home/Simulation.R")
+source("/home/Common_Parameters.R")
+
+set.seed(200320251)
+
+# DGPs
+type <- 2
+# Mean
+mu <- 0
+# Proportion
+prop <- 1
+# Methods
+boot <- c(boot, "VAR-oracle")
+
+pars <- expand.grid(mean = mu, prop = prop, n = n, N = N, DGP = type)
+out <- simulations(pars = pars, boot = boot, mu0 = mu0, sim = sim, B = B, level = level, p = 0, l = 0,
+                   abs_val = abs_val, standardize = standardize,
+                   parallel_sims = parallel_sims)
+reject <- out$reject
+tuning <- out$tuning
+timing <- out$timing
+
+save(reject, tuning, timing, file = "/home/output/dgp2_size.RData")
