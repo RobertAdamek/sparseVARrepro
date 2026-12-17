@@ -3,7 +3,7 @@ This repository contains everything necessary to reproduce the simulations and e
 If you only want to re-produce the simulations and/or application plots, we provide Docker images and instructions how to run them. This method is reproducible regardless of future updates to R or its packages. For transparency, and to make the code usable for other purposes, we also provide the source code used to build the Docker images. 
 
 # How to run the code via Docker
-*Warning: the simulations can take a significant amount of time to run. We ran them on an XXX processor for approximately XXX hours in total. It also requires at least 16GB of RAM.*
+*Warning: the simulations can take a significant amount of time to run. We ran them on an XXX processor for approximately 18 hours in total. It also requires at least 16GB of RAM.*
 
 1. Download the two Docker images for the empirical application and the simulations, respectively:
     - sparsevar-application.tar (~582MB): [https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing](https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing)
@@ -31,18 +31,18 @@ If you only want to re-produce the simulations and/or application plots, we prov
     
 | Script name    | Approx. runtime |
 | -------- | ------- |
-| dgp1_size.R                 | XXX |
-| dgp1_power_mu00175_prop05.R | XXX |
-| dgp1_power_mu00175_prop09.R | XXX |
-| dgp1_power_mu0035_prop05.R  | XXX |
-| dgp1_power_curve.R          | XXX |
-| dgp2_size.R                 | XXX |
-| dgp2_power_mu05_prop05.R    | XXX |
-| dgp3_size.R                 | XXX |
-| dgp3_power_mu0013_prop05.R  | XXX |
-| dgp4_size.R                 | XXX |
-| dgp4_power_mu025_prop05.R   | XXX |
-| plot_simulations.R          | XXX |
+| dgp1_size.R                 | 1h25m |
+| dgp1_power_mu00175_prop05.R | 1h25m |
+| dgp1_power_mu00175_prop09.R | 1h25m |
+| dgp1_power_mu0035_prop05.R  | 1h25m |
+| dgp1_power_curve.R          | 4h    |
+| dgp2_size.R                 | 1h25m |
+| dgp2_power_mu05_prop05.R    | 1h25m |
+| dgp3_size.R                 | 1h25m |
+| dgp3_power_mu0013_prop05.R  | 1h25m |
+| dgp4_size.R                 | 1h25m |
+| dgp4_power_mu025_prop05.R   | 1h25m |
+| plot_simulations.R          | 1m    |
 
 # Contents
 - The simulation and empirical application code uses functions from the bespoke package "sparseVARboot". The code used to create this package is in the folder <ins>sparseVARboot</ins>.
