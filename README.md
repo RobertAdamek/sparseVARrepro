@@ -24,11 +24,15 @@ If you only want to re-produce the simulations and/or application plots, we prov
 6. Create a container that runs the image: `docker run -v .:/home/output sparsevar-application`
     - The default command to create a container is `docker run image-name`; but the optional argument "-v .:/home/output" will put the simulation outputs/results into your current working directory. Without this optional argument, the will not produce any output!
     - This container could take a few minutes to run. If everything went correctly, it should produce the files "country_list_table.tex" and "pval_gdp.pdf".
+      + "country_list_table.tex" is the table of countries included in our empirical application, and their three-letter country codes.
+      + "pval_gdp.pdf" is the plot of the results of our empirical application.
 7. Create a container that runs the image: `docker run -v .:/home/output sparsevar-simulations`
-    - This method runs the entire simulation. It should produce a total of 61 .RData files, and 11 .pdf files.
+    - This method runs the entire simulation. It should produce a total of 61 RData files, and 11 PDF files:
+      + The RData files are the raw simulation outputs, which can be manually inspected with the `load()` function in R. They track test rejections, the number of lags chosen, and the runtimes of each DGP, method, and combination of N and T. 
+      + The PDF files contain include all the plots related to our simulation: "dgp1_size_power.pdf" - "dgp4_size_power.pdf" are the main results in our Simulations section, "power_curve.pdf" are the power curves comparing the methods VAR-TF and GPI-TF in the supplementary material, "Krampe_blocks.pdf" gives a visual representation of DGP3 in the supplementary material, and "dgp1_runtime.pdf" - "dgp4_runtime.pdf", "power_curve_runtimes.pdf" give an overview of the relative runtimes of VAR-TF and GPI-TF in all simulations performed.  
     - If you want to run the simulation in smaller chunks, you can also add another optional argument, e.g.: `docker run -e SCRIPT_NAME=dgp1_size.R -v .:/home/output sparsevar-simulations`. This runs only the "dgp1_size.R" script. 
-    - There are 11 different scripts, listed below. The scripts beginning with "dgp" can be run in any order, but "plot_simulations.R" should be run last. For the plotting script to work, the 61 .RData files should be in your working directory. 
-    
+    - There are 11 different scripts, listed below. The scripts beginning with "dgp" can be run in any order, but "plot_simulations.R" should be run last. For the plotting script to work, the 61 RData files should be in your working directory.     
+
 | Script name    | Approx. runtime |
 | -------- | ------- |
 | dgp1_size.R                 | 1h25m |
@@ -57,6 +61,6 @@ If you only want to re-produce the simulations and/or application plots, we prov
     + For further guidance on running the simulations manually, see the file "Dockerfile". It is a plain text document of commands which execute the simulation insider the Docker container.
     + The sparsevar-application folder includes a copy of data obtained from [https://www.rug.nl/ggdc/productivity/pwt/](https://www.rug.nl/ggdc/productivity/pwt/), licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). For more information about this dataset, see: Feenstra, Robert C., Robert Inklaar and Marcel P. Timmer (2015), "The Next Generation of the Penn World Table" American Economic Review, 105(10), 3150-3182, available for download at [www.ggdc.net/pwt](https://www.rug.nl/ggdc/productivity/pwt/related-research).
 
-- The <ins>Results</ins> folder contains all files produced by our code, which include all figures and tables in our paper. These should be identical to those produced by running the code via Docker, but may differ slightly if you run the R code manually - we do not have seed control between different operating systems. 
+- The <ins>Results</ins> folder contains all files produced by our code, which include all figures and tables in our paper. These should be identical to those produced by running the code via Docker (except the runtime plots, which depend on your hardware), but may differ slightly if you run the R code manually - we do not have seed control between different operating systems. 
 
 

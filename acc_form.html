@@ -911,20 +911,41 @@ current working directory. Without this optional argument, the will not
 produce any output!</li>
 <li>This container could take a few minutes to run. If everything went
 correctly, it should produce the files “country_list_table.tex” and
-“pval_gdp.pdf”.</li>
+“pval_gdp.pdf”.
+<ul>
+<li>“country_list_table.tex” is the table of countries included in our
+empirical application, and their three-letter country codes.</li>
+<li>“pval_gdp.pdf” is the plot of the results of our empirical
+application.</li>
+</ul></li>
 </ul></li>
 <li>Create a container that runs the image:
 <code>docker run -v .:/home/output sparsevar-simulations</code>
 <ul>
 <li>This method runs the entire simulation. It should produce a total of
-61 .RData files, and 11 .pdf files.</li>
+61 RData files, and 11 PDF files:
+<ul>
+<li>The RData files are the raw simulation outputs, which can be
+manually inspected with the <code>load()</code> function in R. They
+track test rejections, the number of lags chosen, and the runtimes of
+each DGP, method, and combination of N and T.</li>
+<li>The PDF files contain include all the plots related to our
+simulation: “dgp1_size_power.pdf” - “dgp4_size_power.pdf” are the main
+results in our Simulations section, “power_curve.pdf” are the power
+curves comparing the methods VAR-TF and GPI-TF in the supplementary
+material, “Krampe_blocks.pdf” gives a visual representation of DGP3 in
+the supplementary material, and “dgp1_runtime.pdf” - “dgp4_runtime.pdf”,
+“power_curve_runtimes.pdf” give an overview of the relative runtimes of
+VAR-TF and GPI-TF in all simulations performed.<br />
+</li>
+</ul></li>
 <li>If you want to run the simulation in smaller chunks, you can also
 add another optional argument, e.g.:
 <code>docker run -e SCRIPT_NAME=dgp1_size.R -v .:/home/output sparsevar-simulations</code>.
 This runs only the “dgp1_size.R” script.</li>
 <li>There are 11 different scripts, listed below. The scripts beginning
 with “dgp” can be run in any order, but “plot_simulations.R” should be
-run last. For the plotting script to work, the 61 .RData files should be
+run last. For the plotting script to work, the 61 RData files should be
 in your working directory.</li>
 </ul></li>
 </ol>
