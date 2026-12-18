@@ -220,7 +220,7 @@ OPTIONAL: System/hardware requirements including operating system with version n
 
 - [ ] No parallel code used
 - [x] Multi-core parallelization on a single machine/node
-    - Number of cores used: XXX. This is chosen automatically as the total number of cores - 2. Results do not depend on this choice. 
+    - Number of cores used: 30 threads. This is chosen automatically as the total available of threads - 2. Results do not depend on this choice. 
 - [ ] Multi-machine/multi-node parallelization 
     - Number of nodes and cores used: 
 
