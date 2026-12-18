@@ -3,7 +3,7 @@ This repository contains everything necessary to reproduce the simulations and e
 If you only want to re-produce the simulations and/or application plots, we provide Docker images and instructions how to run them. This method is reproducible regardless of future updates to R or its packages. For transparency, and to make the code usable for other purposes, we also provide the source code used to build the Docker images. 
 
 # How to run the code via Docker
-*Warning: the simulations can take a significant amount of time to run, and requires at least 16GB of RAM. We ran them on an XXX processor with XXX RAM for approximately 18 hours in total, see the runtimes listed in the table below for a more detailed breakdown.*
+*Warning: the simulations can take a significant amount of time to run, and requires at least 16GB of RAM. We ran them on an AMD Ryzen Threadripper PRO 3955WX processor with 128 GB RAM for approximately 18 hours in total, see the runtimes listed in the table below for a more detailed breakdown.*
 
 1. Download the two Docker images for the empirical application and the simulations, respectively:
     - sparsevar-application.tar (~582MB): [https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing](https://drive.google.com/file/d/1WFluiLDVPIuz-FjEdP4o8ko0PF0QYXzw/view?usp=sharing)
