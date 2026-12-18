@@ -105,7 +105,7 @@ OPTIONAL: Provide any additional details that would be helpful in understanding 
 # Part 2: Code
 
 ## Abstract
-We provide all data and code necessary to reproduce our work in a GitHub repository at [https://github.com/RobertAdamek/sparseVARrepro/tree/revision](https://github.com/RobertAdamek/sparseVARrepro/tree/revision) 
+We provide all data and code necessary to reproduce our work in a GitHub repository at [https://github.com/RobertAdamek/sparseVARrepro/tree/main](https://github.com/RobertAdamek/sparseVARrepro/tree/main) 
 <!--
 Provide a short (< 100 words), high-level description of the code. Additional details can be provided in README file(s) accompanying the materials. If no code is provided, please state this and say why (e.g., if the paper contains no computational work).
 -->
@@ -270,7 +270,7 @@ The workflow is available:
 Check all that apply, and in the case of a Git repository include unique identifier, such as specific commit ID, branch, release, or tag.
 -->
 - [ ] As part of the paper’s supplementary material.
-- [x] In this Git repository: [https://github.com/RobertAdamek/sparseVARrepro/tree/revision](https://github.com/RobertAdamek/sparseVARrepro/tree/revision), commit XXX
+- [x] In this Git repository: [https://github.com/RobertAdamek/sparseVARrepro/tree/main](https://github.com/RobertAdamek/sparseVARrepro/tree/main), commit XXX
 - [ ] Other (please specify):
 
 <!--
@@ -295,7 +295,7 @@ Check all that apply
 - [x] Other (more detail in *Instructions* below)
 
 ### Instructions
-The following is a copy of the instructions included in the GitHub repository [https://github.com/RobertAdamek/sparseVARrepro/tree/revision](https://github.com/RobertAdamek/sparseVARrepro/tree/revision):
+The following is a copy of the instructions included in the GitHub repository [https://github.com/RobertAdamek/sparseVARrepro/tree/main](https://github.com/RobertAdamek/sparseVARrepro/tree/main):
 
 Running code via Docker:
 
